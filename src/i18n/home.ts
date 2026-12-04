@@ -21,6 +21,35 @@ export const home = {
         body: 'Trabajo a diario con agentes de código. Sigo siendo el responsable de lo que entra a producción.',
       },
     ],
+    side: [
+      {
+        title: 'Finanzas TDAH',
+        tag: 'En obra',
+        body: 'Un tracker de finanzas para personas con TDAH: tranquilo y con una pantalla de pánico para los días difíciles.',
+        stack: 'React · Vite',
+        href: 'https://github.com/KilloconQ/finance-tdah',
+      },
+      {
+        title: 'Tareas TDAH',
+        tag: 'A fuego lento',
+        body: 'Una app de tareas para reducir la fricción de arrancar, priorizar y mantener el foco.',
+        stack: 'SvelteKit · Drizzle',
+        href: 'https://github.com/KilloconQ/tdah',
+      },
+      {
+        title: 'Planeador 3D de cocinas',
+        tag: 'Trabajo externo',
+        body: 'Acomodas módulos, pruebas acabados y sale la cotización, todo en el navegador. Hecho para un cliente.',
+        stack: 'React Three Fiber',
+      },
+      {
+        title: 'Planeis',
+        tag: 'Herramienta propia',
+        body: 'Un CLI para manejar proyectos e issues de un Plane self-hosted desde la terminal.',
+        stack: 'Go',
+        href: 'https://github.com/KilloconQ/planeis',
+      },
+    ],
     tools: [
       {
         label: 'Lo que corre en producción',
@@ -48,13 +77,12 @@ export const home = {
     outside: {
       headline: 'Toco el bajo en',
       band: 'Bingo at the Casino',
-      bandUrl: '[ LINK DE LA BANDA ]',
+      bandUrl: 'https://www.instagram.com/batcmx/',
       body: 'Dos EPs publicados y más canciones en proceso. Es lo único que hago donde nada se despliega.',
     },
     contact: [
-      { label: '[ TU EMAIL ]', href: 'mailto:[ TU EMAIL ]', primary: true },
-      { label: 'GitHub', href: '[ TU GITHUB ]', primary: false },
-      { label: 'LinkedIn', href: '[ TU LINKEDIN ]', primary: false },
+      { label: 'fjc1997v@gmail.com', href: 'mailto:fjc1997v@gmail.com', primary: true },
+      { label: 'GitHub', href: 'https://github.com/KilloconQ', primary: false },
     ],
   },
   en: {
@@ -74,6 +102,35 @@ export const home = {
       {
         headline: 'I use AI to move faster, not to know less.',
         body: 'I work with coding agents every day. I am still accountable for what reaches production.',
+      },
+    ],
+    side: [
+      {
+        title: 'ADHD Finance',
+        tag: 'In progress',
+        body: 'A finance tracker for people with ADHD: calm, with a panic screen for the hard days.',
+        stack: 'React · Vite',
+        href: 'https://github.com/KilloconQ/finance-tdah',
+      },
+      {
+        title: 'ADHD Tasks',
+        tag: 'Slow burn',
+        body: 'A task app that lowers the friction of starting, prioritizing and staying focused.',
+        stack: 'SvelteKit · Drizzle',
+        href: 'https://github.com/KilloconQ/tdah',
+      },
+      {
+        title: '3D kitchen planner',
+        tag: 'Outside work',
+        body: 'Arrange modules, try finishes and get the quote, all in the browser. Built for a client.',
+        stack: 'React Three Fiber',
+      },
+      {
+        title: 'Planeis',
+        tag: 'My own tool',
+        body: 'A CLI for handling projects and issues on a self-hosted Plane from the terminal.',
+        stack: 'Go',
+        href: 'https://github.com/KilloconQ/planeis',
       },
     ],
     tools: [
@@ -103,13 +160,12 @@ export const home = {
     outside: {
       headline: 'I play bass in',
       band: 'Bingo at the Casino',
-      bandUrl: '[ BAND LINK ]',
+      bandUrl: 'https://www.instagram.com/batcmx/',
       body: 'Two EPs out and more songs in progress. It is the only thing I do where nothing gets deployed.',
     },
     contact: [
-      { label: '[ YOUR EMAIL ]', href: 'mailto:[ YOUR EMAIL ]', primary: true },
-      { label: 'GitHub', href: '[ YOUR GITHUB ]', primary: false },
-      { label: 'LinkedIn', href: '[ YOUR LINKEDIN ]', primary: false },
+      { label: 'fjc1997v@gmail.com', href: 'mailto:fjc1997v@gmail.com', primary: true },
+      { label: 'GitHub', href: 'https://github.com/KilloconQ', primary: false },
     ],
   },
 } as const satisfies Record<Locale, unknown>;
