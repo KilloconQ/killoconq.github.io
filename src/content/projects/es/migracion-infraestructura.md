@@ -4,7 +4,7 @@ code: S—02
 title: Migración a infraestructura propia
 summary: Una credencial expuesta obligó a repensar dónde vivía el sistema. Migré de un backend gestionado a infraestructura self-hosted sin detener la operación.
 status: live
-period: '[ AÑO ]'
+period: '2026'
 role: Desarrollador principal
 users: Todo el sistema interno
 context: Migración en caliente, con la planta trabajando.

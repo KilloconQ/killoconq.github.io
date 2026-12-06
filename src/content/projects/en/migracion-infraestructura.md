@@ -4,7 +4,7 @@ code: S—02
 title: Migration to self-hosted infrastructure
 summary: An exposed credential forced a rethink of where the system lived. I migrated from a managed backend to self-hosted infrastructure without stopping the operation.
 status: live
-period: '[ YEAR ]'
+period: '2026'
 role: Lead developer
 users: The whole internal system
 context: A live migration, with the plant still working.

@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Nav from './Nav.astro';
 import Footer from './Footer.astro';
-import StatusDot from './StatusDot.astro';
+import Sequencer from './Sequencer.astro';
 import { type Locale, localePath, useTranslations } from '../i18n/ui';
 import { home } from '../i18n/home';
 
@@ -20,17 +20,22 @@ const projects = (await getCollection('projects'))
   .sort((a, b) => a.data.order - b.data.order);
 
 const slugOf = (id: string) => id.split('/').slice(1).join('/');
+const mailto = copy.contact[0].href;
 
 const rail = 'md:grid md:grid-cols-[88px_minmax(0,1fr)]';
 const railCode = 'font-mono text-signal text-[11px] font-bold tracking-[0.14em]';
 const sectionLabel = 'font-mono text-xs font-bold tracking-[0.18em] uppercase';
+const btn =
+  'font-mono inline-flex h-14 items-center border-2 border-edge px-7 text-xs font-bold tracking-[0.1em] uppercase transition-all';
+const btnPrimary = `${btn} bg-ink text-bg shadow-[5px_5px_0_var(--color-accent)] hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[2px_2px_0_var(--color-accent)]`;
+const btnGhost = `${btn} text-ink hover:bg-ink hover:text-bg`;
 ---
 
 <Layout locale={locale}>
   <Nav locale={locale} />
 
   <main>
-    <!-- 00 — Hero. The headline and the systems board are one thing. -->
+    <!-- 00 — Hero -->
     <section class={`${rail} px-6 pt-20 md:px-16 md:pt-28`}>
       <div class="hidden md:flex md:flex-col md:items-start md:gap-2.5 md:pt-2.5">
         <span class={railCode}>00</span>
@@ -43,196 +48,51 @@ const sectionLabel = 'font-mono text-xs font-bold tracking-[0.18em] uppercase';
         </p>
 
         <h1
-          class="max-w-[1120px] text-[clamp(2.6rem,8vw,6rem)] leading-[0.95] font-extrabold tracking-[-0.038em] uppercase"
+          class="max-w-[1120px] text-[clamp(2.5rem,7vw,5.25rem)] leading-[1.06] font-extrabold tracking-[-0.035em] text-balance"
         >
           <span class="rise-2 block">{t('hero.line1')}</span>
           <span class="rise-3 block">
-            {t('hero.line2a')}{' '}
-            <span class="halt text-alert">{t('hero.line2b')}</span>.
+            <mark class="bg-accent text-ink px-[0.12em]">{t('hero.highlight')}</mark>
           </span>
         </h1>
 
-        <p class="rise-4 text-ink-mid mt-10 max-w-[690px] text-xl leading-relaxed">
+        <p class="rise-4 text-ink-mid mt-10 max-w-[620px] text-xl leading-relaxed">
           {t('hero.body')}
         </p>
 
-        <!-- The board polls itself. Nothing here is a made-up number. -->
-        <div class="rise-4 border-hairline bg-panel relative mt-12 overflow-hidden border md:mt-14">
-          <span
-            class="scan pointer-events-none absolute left-0 h-px w-full bg-linear-to-r from-transparent via-signal to-transparent"
-            aria-hidden="true"></span>
+        <div class="rise-4 mt-10 flex flex-wrap gap-4">
+          <a href={mailto} class={btnPrimary}>{t('hero.cta')}</a>
+          <a href="#trabajo" class={btnGhost}>{t('hero.cta.work')}</a>
+        </div>
 
-          <div
-            class="border-hairline bg-panel-head flex items-center justify-between border-b px-5 py-3.5 md:px-6"
-          >
-            <h2 class={`${sectionLabel} text-ink-mid`}>{t('board.title')}</h2>
-            <p
-              class="font-mono text-ink-low flex items-center gap-2.5 text-[11px] tracking-[0.14em] uppercase"
-            >
-              <span class="beat bg-signal size-1.5 rounded-full"></span>
-              <span>{t('board.polling')}</span>
-            </p>
-          </div>
-
-          {
-            projects.map((project, index) => (
-              <div
-                class:list={[
-                  'flex flex-col gap-3 px-5 py-5 md:grid md:grid-cols-[92px_minmax(0,1fr)_260px_170px] md:items-center md:gap-6 md:px-6 md:py-6',
-                  index < projects.length - 1 && 'border-hairline border-b',
-                ]}
-              >
-                <span class="font-mono text-ink-low text-xs tracking-[0.1em]">
-                  {project.data.code}
-                </span>
-                <p class="text-xl font-semibold md:text-[21px]">{project.data.title}</p>
-                <p class="font-mono text-ink-low text-xs">
-                  {project.data.stackSummary.join(' · ')}
-                </p>
-                <StatusDot status={project.data.status} locale={locale} />
-              </div>
-            ))
-          }
+        <div class="rise-4 mt-14 md:mt-16">
+          <Sequencer locale={locale} />
         </div>
       </div>
     </section>
 
-    <!-- 01 — How I work. Full-bleed band, type at triple scale: the rhythm breaks here. -->
-    <section class="border-hairline bg-surface mt-24 border-t border-b md:mt-36">
-      <div class={`${rail} px-6 py-16 md:px-16 md:py-20`}>
-        <span class={`${railCode} hidden md:block`}>01</span>
-        <div>
-          <h2 class={`${sectionLabel} text-ink-low mb-10 md:mb-14`}>{t('section.how')}</h2>
-          <div class="flex max-w-[1180px] flex-col gap-10 md:gap-11">
-            {
-              copy.principles.map(item => (
-                <div class="md:grid md:grid-cols-[minmax(0,1fr)_360px] md:items-baseline md:gap-14">
-                  <p class="text-[clamp(1.6rem,4vw,2.875rem)] leading-[1.08] font-bold tracking-[-0.028em]">
-                    {item.headline}
-                  </p>
-                  <p class="text-ink-mid mt-3 text-[17px] leading-relaxed md:mt-0">{item.body}</p>
-                </div>
-              ))
-            }
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 — Selected work -->
-    <section id="trabajo" class={`${rail} px-6 pt-20 md:px-16 md:pt-32`}>
-      <span class={`${railCode} hidden md:block`}>02</span>
+    <!-- 01 — Services -->
+    <section id="servicios" class={`${rail} px-6 pt-24 md:px-16 md:pt-36`}>
+      <span class={`${railCode} hidden md:block`}>01</span>
       <div>
-        <h2 class={`${sectionLabel} border-edge block border-b pb-6`}>
-          {t('section.work')}
+        <h2 class={`${sectionLabel} border-edge block border-b-2 pb-6`}>
+          {t('section.services')}
         </h2>
-
-        {
-          projects.map(project => (
-            <a
-              href={localePath(locale, `work/${slugOf(project.id)}`)}
-              class="group hover:bg-panel border-hairline -mx-5 flex flex-col gap-3.5 border-b px-5 py-8 transition-colors md:grid md:grid-cols-[60px_minmax(0,1fr)_280px_48px] md:items-start md:gap-8 md:py-10"
-            >
-              <span class="font-mono text-signal text-xs font-bold md:pt-2.5">
-                {String(project.data.order).padStart(2, '0')}
-              </span>
-
-              <div class="flex flex-col gap-3.5">
-                <div class="flex flex-wrap items-center gap-4">
-                  <h3 class="text-ink text-[clamp(1.4rem,3vw,2.125rem)] leading-[1.12] font-bold tracking-[-0.022em]">
-                    {project.data.title}
-                  </h3>
-                  {project.data.statusNote && (
-                    <span class="font-mono text-signal border-signal-edge bg-signal-bg flex items-center gap-2.5 border px-3 py-1.5 text-[11px] tracking-[0.1em] uppercase">
-                      <span class="beat bg-signal size-1.5 rounded-full" />
-                      {project.data.statusNote}
-                    </span>
-                  )}
-                </div>
-                <p class="text-ink-mid max-w-[600px] text-[17px] leading-relaxed">
-                  {project.data.summary}
-                </p>
-              </div>
-
-              <div class="font-mono text-ink-low flex flex-col gap-2 text-[11px] tracking-[0.08em] uppercase md:pt-3">
-                {project.data.stackSummary.map(line => (
-                  <span>{line}</span>
-                ))}
-              </div>
-
-              <span class="hidden md:flex md:items-center md:justify-end md:pt-3.5">
-                <svg
-                  width="28"
-                  height="14"
-                  viewBox="0 0 28 14"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  class="text-signal transition-transform group-hover:translate-x-1.5"
-                  aria-hidden="true"
-                >
-                  <path d="M0 7h26M20 1l6 6-6 6" />
-                </svg>
-              </span>
-            </a>
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- 03 — Current projects, personal and outside work -->
-    <section class={`${rail} px-6 pt-20 md:px-16 md:pt-32`}>
-      <span class={`${railCode} hidden md:block`}>03</span>
-      <div>
-        <h2 class={`${sectionLabel} border-edge block border-b pb-6`}>{t('section.side')}</h2>
-        <div class="grid gap-x-14 md:grid-cols-2">
+        <div class="grid gap-6 pt-10 md:grid-cols-3">
           {
-            copy.side.map(item => (
-              <div class="border-hairline flex flex-col gap-3 border-b py-8">
-                <p class="font-mono text-signal text-[11px] tracking-[0.1em] uppercase">
-                  {item.tag}
+            copy.services.map(service => (
+              <div class="border-edge bg-panel flex flex-col gap-3.5 border-2 p-7 shadow-[6px_6px_0_var(--color-ink)]">
+                <p class="font-mono text-signal text-[11px] font-bold tracking-[0.14em] uppercase">
+                  {service.tag}
                 </p>
-                <h3 class="text-[clamp(1.3rem,2.6vw,1.875rem)] font-bold tracking-[-0.02em]">
-                  {'href' in item ? (
-                    <a href={item.href} class="text-ink hover:text-signal">
-                      {item.title}
-                    </a>
-                  ) : (
-                    item.title
-                  )}
+                <h3 class="text-[28px] leading-[1.05] font-extrabold tracking-[-0.02em]">
+                  {service.title}
                 </h3>
-                <p class="text-ink-mid max-w-[520px] text-[17px] leading-relaxed">{item.body}</p>
-                <p class="font-mono text-ink-low text-[11px] tracking-[0.08em] uppercase">
-                  {item.stack}
-                </p>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 — Tools, grouped by what they are for. Never a logo wall. -->
-    <section class={`${rail} px-6 pt-20 md:px-16 md:pt-32`}>
-      <span class={`${railCode} hidden md:block`}>04</span>
-      <div>
-        <div class="border-edge flex items-baseline gap-5 border-b pb-6">
-          <h2 class={sectionLabel}>{t('section.tools')}</h2>
-          <span class="grow"></span>
-          <p class="font-mono text-ink-low hidden text-[11px] tracking-[0.1em] uppercase md:block">
-            {t('section.tools.note')}
-          </p>
-        </div>
-        <div class="grid gap-10 pt-11 md:grid-cols-3 md:gap-14">
-          {
-            copy.tools.map(group => (
-              <div class="flex flex-col gap-4">
-                <h3 class="font-mono text-signal text-[11px] tracking-[0.14em] uppercase">
-                  {group.label}
-                </h3>
-                <ul class="font-mono text-ink-mid flex flex-col gap-2 text-[15px]">
-                  {group.items.map(item => (
-                    <li>{item}</li>
+                <ul class="text-ink-mid mt-2 flex flex-col gap-1.5 text-[17px]">
+                  {service.includes.map(item => (
+                    <li class="before:text-signal before:font-extrabold before:content-['✓_']">
+                      {item}
+                    </li>
                   ))}
                 </ul>
               </div>
@@ -242,33 +102,150 @@ const sectionLabel = 'font-mono text-xs font-bold tracking-[0.18em] uppercase';
       </div>
     </section>
 
-    <!-- 05 — Exploring. Offset on purpose: the grid should not be predictable. -->
-    <section class="px-6 pt-20 md:grid md:grid-cols-[88px_300px_minmax(0,1fr)] md:px-16 md:pt-32">
-      <span class={`${railCode} hidden md:block`}>05</span>
-      <h2 class={`${sectionLabel} text-ink-low mb-8 md:mb-0`}>{t('section.exploring')}</h2>
-      <div class="flex flex-col gap-10">
+    <!-- 02 — Selected work. Real numbers only: a metric renders when the case has one. -->
+    <section id="trabajo" class={`${rail} px-6 pt-24 md:px-16 md:pt-36`}>
+      <span class={`${railCode} hidden md:block`}>02</span>
+      <div>
+        <h2 class={`${sectionLabel} border-edge block border-b-2 pb-6`}>
+          {t('section.work')}
+        </h2>
+
         {
-          copy.exploring.map(item => (
-            <div class="border-edge flex flex-col gap-3.5 border-l pl-6 md:pl-8">
-              <h3 class="text-[clamp(1.3rem,2.6vw,1.875rem)] font-bold tracking-[-0.02em]">
-                {item.headline}
-              </h3>
-              <p class="text-ink-mid max-w-[640px] text-lg leading-relaxed">{item.body}</p>
-            </div>
+          projects.map(project => (
+            <a
+              href={localePath(locale, `work/${slugOf(project.id)}`)}
+              class="group text-ink border-edge flex flex-col gap-5 border-b-2 py-9 md:grid md:grid-cols-[72px_minmax(0,1fr)_320px] md:items-start md:gap-8 md:py-11"
+            >
+              <span class="text-accent text-5xl leading-none font-extrabold">
+                {String(project.data.order).padStart(2, '0')}
+              </span>
+
+              <div class="flex flex-col gap-3.5">
+                <p class="font-mono text-ink-low text-[11px] tracking-[0.1em] uppercase">
+                  {project.data.stackSummary.join(' · ')}
+                </p>
+                <h3 class="group-hover:text-signal text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.08] font-extrabold tracking-[-0.025em] transition-colors">
+                  {project.data.title}
+                </h3>
+                <p class="text-ink-mid max-w-[600px] text-[17px] leading-relaxed">
+                  {project.data.summary}
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-4">
+                {project.data.metric && (
+                  <div class="border-edge bg-panel border-2 px-4 py-3">
+                    <b class="block text-3xl leading-none font-extrabold">
+                      {project.data.metric.value}
+                    </b>
+                    <span class="font-mono text-ink-low text-[10px] tracking-[0.08em] uppercase">
+                      {project.data.metric.label}
+                    </span>
+                  </div>
+                )}
+                <dl class="font-mono flex flex-col gap-2 text-[11px] tracking-[0.06em] uppercase">
+                  <div class="flex gap-3">
+                    <dt class="text-ink-low w-20 shrink-0">{t('case.period')}</dt>
+                    <dd>{project.data.period}</dd>
+                  </div>
+                  <div class="flex gap-3">
+                    <dt class="text-ink-low w-20 shrink-0">{t('case.role')}</dt>
+                    <dd>{project.data.role}</dd>
+                  </div>
+                  <div class="flex gap-3">
+                    <dt class="text-ink-low w-20 shrink-0">{t('case.users')}</dt>
+                    <dd>{project.data.users}</dd>
+                  </div>
+                </dl>
+              </div>
+            </a>
           ))
         }
       </div>
     </section>
 
-    <!-- 06 — Outside code -->
-    <section class={`${rail} px-6 pt-20 md:px-16 md:pt-32`}>
-      <span class={`${railCode} hidden md:block`}>06</span>
+    <!-- 03 — Other projects, personal and outside work -->
+    <section class={`${rail} px-6 pt-24 md:px-16 md:pt-36`}>
+      <span class={`${railCode} hidden md:block`}>03</span>
+      <div>
+        <h2 class={`${sectionLabel} border-edge block border-b-2 pb-6`}>{t('section.side')}</h2>
+        <div class="grid gap-x-14 md:grid-cols-2">
+          {
+            copy.side.map(item => (
+              <div class="border-hairline flex flex-col gap-3 border-b py-8">
+                <div class="flex items-center gap-4">
+                  {'logo' in item && (
+                    <img
+                      src={item.logo}
+                      alt=""
+                      width="56"
+                      height="56"
+                      loading="lazy"
+                      class="border-edge size-14 border-2"
+                    />
+                  )}
+                  <div class="flex flex-col gap-2">
+                    <p class="font-mono text-signal text-[11px] font-bold tracking-[0.1em] uppercase">
+                      {item.tag}
+                    </p>
+                    <h3 class="text-[clamp(1.3rem,2.6vw,1.875rem)] leading-none font-extrabold tracking-[-0.02em]">
+                      {item.title}
+                    </h3>
+                  </div>
+                </div>
+                <p class="text-ink-mid max-w-[520px] text-[17px] leading-relaxed">{item.body}</p>
+                <p class="font-mono text-ink-low text-[11px] tracking-[0.08em] uppercase">
+                  {item.stack}
+                </p>
+                {'linkLabel' in item && (
+                  <a
+                    href={item.href}
+                    class="font-mono text-ink border-edge hover:text-signal hover:border-signal w-fit border-b-2 pb-0.5 text-xs font-bold tracking-[0.1em] uppercase"
+                  >
+                    {item.linkLabel} →
+                  </a>
+                )}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 — Process -->
+    <section class={`${rail} px-6 pt-24 md:px-16 md:pt-36`}>
+      <span class={`${railCode} hidden md:block`}>04</span>
+      <div>
+        <h2 class={`${sectionLabel} border-edge block border-b-2 pb-6`}>
+          {t('section.process')}
+        </h2>
+        <div class="border-edge bg-panel mt-10 grid border-2 md:grid-cols-3">
+          {
+            copy.process.map((step, i) => (
+              <div class="border-edge flex flex-col gap-2.5 border-b-2 p-7 last:border-b-0 md:border-r-2 md:border-b-0 md:last:border-r-0">
+                <span class="font-mono text-ink-low text-[11px] tracking-[0.14em] uppercase">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 class="text-[26px] leading-[1.05] font-extrabold tracking-[-0.02em]">
+                  {step.title}
+                </h3>
+                <p class="text-ink-mid text-[17px] leading-relaxed">{step.body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — Outside code -->
+    <section class={`${rail} px-6 pt-24 md:px-16 md:pt-36`}>
+      <span class={`${railCode} hidden md:block`}>05</span>
       <div class="flex flex-wrap items-baseline gap-6 md:gap-12">
         <h2 class={`${sectionLabel} text-ink-low`}>{t('section.outside')}</h2>
         <div class="flex max-w-[640px] flex-col gap-3.5">
-          <p class="text-[clamp(1.3rem,2.6vw,1.875rem)] font-bold tracking-[-0.02em]">
+          <p class="text-[clamp(1.3rem,2.6vw,1.875rem)] font-extrabold tracking-[-0.02em]">
             {copy.outside.headline}{' '}
-            <a href={copy.outside.bandUrl} class="border-signal-edge border-b">
+            <a href={copy.outside.bandUrl} class="border-signal border-b-2">
               {copy.outside.band}
             </a>
           </p>
@@ -277,29 +254,20 @@ const sectionLabel = 'font-mono text-xs font-bold tracking-[0.18em] uppercase';
       </div>
     </section>
 
-    <!-- 07 — Contact -->
-    <section id="contacto" class="border-hairline bg-surface mt-20 border-t md:mt-32">
+    <!-- 06 — Contact -->
+    <section id="contacto" class="border-edge bg-surface mt-24 border-t-2 md:mt-36">
       <div class={`${rail} px-6 py-16 md:px-16 md:py-24`}>
-        <span class={`${railCode} hidden md:block md:pt-3.5`}>07</span>
+        <span class={`${railCode} hidden md:block md:pt-3.5`}>06</span>
         <div>
           <h2
-            class="max-w-[900px] text-[clamp(2rem,5.5vw,3.875rem)] leading-[1.03] font-extrabold tracking-[-0.035em]"
+            class="max-w-[900px] text-[clamp(2.4rem,6.5vw,4.5rem)] leading-[1] font-extrabold tracking-[-0.035em]"
           >
             {t('contact.headline')}
           </h2>
-          <p class="text-ink-mid mt-6 max-w-[640px] text-xl leading-relaxed">{t('contact.body')}</p>
-          <div class="mt-10 flex flex-wrap gap-3.5 md:mt-12">
+          <div class="mt-10 flex flex-wrap gap-4 md:mt-12">
             {
               copy.contact.map(link => (
-                <a
-                  href={link.href}
-                  class:list={[
-                    'font-mono flex h-12 items-center px-7 text-xs font-medium tracking-[0.1em] uppercase transition-colors',
-                    link.primary
-                      ? 'bg-signal text-bg hover:bg-ink'
-                      : 'border-edge text-ink-mid hover:border-signal hover:text-ink border',
-                  ]}
-                >
+                <a href={link.href} class={link.primary ? btnPrimary : btnGhost}>
                   {link.label}
                 </a>
               ))

@@ -4,6 +4,9 @@ code: S—01
 title: Internal productivity system — Intratta
 summary: The warehouse knew what it had. Nobody knew where it was. At Intratta I built a system that ties together quoting, project planning, real-time inventory and internal logistics, and cut failures in manufacturing project staging by 60%.
 status: live
+metric:
+  value: '−60%'
+  label: Fewer staging errors
 period: 'Oct 2025 — present'
 role: Lead developer
 users: Plant floor, warehouse, admin

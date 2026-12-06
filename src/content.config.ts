@@ -19,6 +19,7 @@ const projects = defineCollection({
     role: z.string(),
     users: z.string(),
     context: z.string().optional(),
+    metric: z.object({ value: z.string(), label: z.string() }).optional(),
     problem: z.array(z.string()),
     built: z.array(z.string()),
     decisions: z.array(z.object({ title: z.string(), body: z.string() })),

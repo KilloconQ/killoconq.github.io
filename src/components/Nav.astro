@@ -13,6 +13,7 @@ const esPath = path.replace(/^\/en(?=\/|$)/, '') || '/';
 const enPath = path.startsWith('/en') ? path : `/en${path === '/' ? '' : path}`;
 
 const links = [
+  { href: `${localePath(locale)}#servicios`, label: t('nav.services') },
   { href: `${localePath(locale)}#trabajo`, label: t('nav.work') },
   { href: '/notes', label: t('nav.notes') },
   { href: `${localePath(locale)}#contacto`, label: t('nav.contact') },
@@ -31,6 +32,13 @@ const links = [
   </a>
 
   <div class="flex items-center gap-6 md:gap-10">
+    <p
+      class="font-mono text-ink-mid hidden items-center gap-2.5 text-[11px] tracking-[0.1em] uppercase lg:flex"
+    >
+      <span class="beat size-[7px] rounded-full bg-live"></span>
+      {t('nav.available')}
+    </p>
+
     <nav class="font-mono flex gap-5 text-xs tracking-[0.1em] uppercase md:gap-8">
       {
         links.map((link) => (

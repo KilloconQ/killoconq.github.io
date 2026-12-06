@@ -1,0 +1,164 @@
+---
+import { type Locale, useTranslations } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const t = useTranslations(Astro.props.locale);
+
+// 16 steps, one row per voice. 1 = pad starts on.
+const rows = [
+  { name: 'KICK', steps: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1] },
+  { name: 'SNARE', steps: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0] },
+  { name: 'HAT', steps: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1] },
+];
+---
+
+<div
+  class="sequencer border-edge bg-panel border-2 p-4 md:p-5"
+  data-play={t('seq.play')}
+  data-stop={t('seq.stop')}
+>
+  <div class="mb-4 flex items-center justify-between gap-4">
+    <p class="font-mono text-[11px] tracking-[0.1em] uppercase">▸ {t('seq.hint')}</p>
+    <button
+      type="button"
+      data-toggle
+      class="font-mono bg-ink text-bg hover:bg-signal cursor-pointer px-4 py-2.5 text-xs font-bold tracking-[0.1em] uppercase"
+    >
+      ▶ {t('seq.play')}
+    </button>
+  </div>
+
+  {
+    rows.map((row, voice) => (
+      <div class="track" data-voice={voice}>
+        <span class="font-mono text-[10px] tracking-[0.08em]">{row.name}</span>
+        {row.steps.map((on, i) => (
+          <button
+            type="button"
+            class:list={['pad', on && 'on']}
+            aria-label={`${row.name} ${i + 1}`}
+            aria-pressed={on ? 'true' : 'false'}
+          />
+        ))}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .track {
+    display: grid;
+    grid-template-columns: 44px repeat(16, minmax(0, 1fr));
+    gap: 3px;
+    align-items: center;
+    margin-bottom: 3px;
+  }
+  @media (min-width: 768px) {
+    .track {
+      grid-template-columns: 64px repeat(16, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+  }
+  .pad {
+    aspect-ratio: 1;
+    padding: 0;
+    cursor: pointer;
+    border: 2px solid var(--color-ink);
+    background: transparent;
+  }
+  .pad:nth-child(4n + 2) {
+    background: rgb(20 19 15 / 0.08);
+  }
+  .pad.on {
+    background: var(--color-ink);
+  }
+  .pad.now {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+  .pad.on.now {
+    background: var(--color-accent);
+  }
+</style>
+
+<script>
+  // Tiny Web Audio drum machine. No audio plays until the visitor clicks.
+  const root = document.querySelector<HTMLElement>('.sequencer');
+  if (root) {
+    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const tracks = [...root.querySelectorAll<HTMLElement>('.track')];
+    const pads = tracks.map((track) => [...track.querySelectorAll<HTMLButtonElement>('.pad')]);
+    const label = (playing: boolean) =>
+      `${playing ? '■' : '▶'} ${playing ? root.dataset.stop : root.dataset.play}`;
+
+    let ctx: AudioContext | undefined;
+    let timer: number | undefined;
+    let step = -1;
+
+    function hit(voice: number) {
+      ctx ??= new AudioContext();
+      const t = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain).connect(ctx.destination);
+      if (voice === 0) {
+        osc.frequency.setValueAtTime(150, t);
+        osc.frequency.exponentialRampToValueAtTime(40, t + 0.15);
+        gain.gain.setValueAtTime(0.8, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+      } else if (voice === 1) {
+        osc.type = 'triangle';
+        osc.frequency.value = 220;
+        gain.gain.setValueAtTime(0.4, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+      } else {
+        osc.type = 'square';
+        osc.frequency.value = 7000;
+        gain.gain.setValueAtTime(0.05, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+      }
+      osc.start(t);
+      osc.stop(t + 0.25);
+    }
+
+    function tick() {
+      pads.forEach((row) => row[step]?.classList.remove('now'));
+      step = (step + 1) % 16;
+      pads.forEach((row, voice) => {
+        row[step].classList.add('now');
+        if (row[step].classList.contains('on')) hit(voice);
+      });
+    }
+
+    function start() {
+      if (timer) return;
+      tick();
+      timer = window.setInterval(tick, 150);
+      toggle.textContent = label(true);
+    }
+
+    function stop() {
+      clearInterval(timer);
+      timer = undefined;
+      pads.forEach((row) => row.forEach((pad) => pad.classList.remove('now')));
+      step = -1;
+      toggle.textContent = label(false);
+    }
+
+    pads.forEach((row, voice) =>
+      row.forEach((pad) =>
+        pad.addEventListener('click', () => {
+          const on = pad.classList.toggle('on');
+          pad.setAttribute('aria-pressed', String(on));
+          start();
+          if (on) hit(voice);
+        }),
+      ),
+    );
+    toggle.addEventListener('click', () => (timer ? stop() : start()));
+  }
+</script>

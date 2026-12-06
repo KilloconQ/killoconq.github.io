@@ -4,6 +4,9 @@ code: S—01
 title: Sistema interno de productividad — Intratta
 summary: El almacén sabía qué tenía. Nadie sabía dónde estaba. En Intratta construí un sistema que une cotizaciones, planificación, inventario en tiempo real y logística interna, y redujo los fallos en el acopio de proyectos de manufactura en un 60%.
 status: live
+metric:
+  value: '−60%'
+  label: Menos fallos en acopio
 period: 'Oct 2025 — hoy'
 role: Desarrollador principal
 users: Planta, almacén, administración
