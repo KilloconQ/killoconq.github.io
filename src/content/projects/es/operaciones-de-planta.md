@@ -24,8 +24,6 @@ decisions:
     body: La conectividad en planta es mala y no la controlo. La interfaz sigue sirviendo cuando el enlace se cae y reconcilia después.
   - title: Roles desde el día uno
     body: 'Un operador no debería poder borrar una orden. Los permisos no se agregan después: cambian el modelo de datos.'
-broke:
-  - '[ CONTAR AQUÍ UN FALLO REAL: qué se cayó, qué paró en la planta, cómo lo resolviste y qué cambiaste para que no volviera a pasar. ]'
 learned:
   - Que el sistema compite contra el papel, y el papel nunca se cae. Si una pantalla tarda más que anotar el dato a mano, el operador anota a mano — y el inventario deja de ser cierto.
 stack: [TypeScript, Node.js, PostgreSQL, Prisma, Docker, Linux]

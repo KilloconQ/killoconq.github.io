@@ -23,7 +23,7 @@ const projects = defineCollection({
     problem: z.array(z.string()),
     built: z.array(z.string()),
     decisions: z.array(z.object({ title: z.string(), body: z.string() })),
-    broke: z.array(z.string()),
+    broke: z.array(z.string()).default([]),
     learned: z.array(z.string()),
     stack: z.array(z.string()),
     stackSummary: z.array(z.string()),

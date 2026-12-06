@@ -24,8 +24,6 @@ decisions:
     body: Connectivity on the plant floor is poor and outside my control. The interface keeps working when the link drops and reconciles afterwards.
   - title: Roles from day one
     body: An operator should not be able to delete an order. Permissions are not bolted on later — they change the data model.
-broke:
-  - '[ TELL A REAL FAILURE HERE: what went down, what stopped on the plant floor, how you fixed it, and what you changed so it would not happen again. ]'
 learned:
   - The system competes against paper, and paper never goes down. If a screen takes longer than writing the number by hand, the operator writes it by hand — and the inventory stops being true.
 stack: [TypeScript, Node.js, PostgreSQL, Prisma, Docker, Linux]
